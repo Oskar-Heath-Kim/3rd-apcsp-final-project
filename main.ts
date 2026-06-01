@@ -1,1 +1,168 @@
- 
+//Global
+
+
+let theNumber = 0
+let timeStampPlayer = 0
+let secondTimeStampPlayer = 0
+let playerAnswerTime = 0
+let difficulty = 0
+
+
+let robotTime = 0
+
+
+let param1 = 0
+let param2 = 0
+
+
+let robotCondtional = 0
+let playerCondtional = 0
+
+
+let tieBreaker = 0
+
+
+let grid = [
+    [0, 0, 0],
+    [0, 0, 0],
+    [0, 0, 0]
+]
+
+
+let betweenRounds = false
+
+
+//Constants
+
+
+//Functions
+
+
+function giveTheNumber() {
+    theNumber = randint(1, 60)
+    info.setScore(theNumber)
+    game.splash("The number you need to guess is " + theNumber)
+    console.log("The number you need to guess is " + theNumber)
+}
+
+
+function clankerTime() {
+    if (difficulty == 1) {
+        param1 = (theNumber * 1000) + 10000 //Within 10 seconds
+        param2 = Math.max(0, (theNumber * 1000) - 10000)
+        robotTime = randint(param2, param1)
+    }
+    else if (difficulty == 2) {
+        param1 = (theNumber * 1000) + 5000 //Within 5 seconds
+        param2 = Math.max(0, (theNumber * 1000) - 5000)
+        robotTime = randint(param2, param1)
+    }
+    else {
+        param1 = (theNumber * 1000) + 3000 //Within 3 seconds
+        param2 = Math.max(0, (theNumber * 1000) - 3000)
+        robotTime = randint(param2, param1)
+    }
+    console.log("This is the robots time: " + robotTime + "ms")
+}
+
+
+function fillRandomIndex() {
+    robotCondtional = Math.abs((theNumber * 1000) - robotTime)
+    playerCondtional = Math.abs((theNumber * 1000) - playerAnswerTime)
+
+
+    if (robotCondtional > playerCondtional) { //Human won
+        fillRandomSquare(1)
+    }
+    else if (robotCondtional < playerCondtional) { //Robot won
+        fillRandomSquare(2)
+    }
+    else { //Tie
+        tieBreaker = randint(1, 2)
+        if (tieBreaker == 1) {
+            fillRandomSquare(1)
+        }
+        else {
+            fillRandomSquare(2)
+        }
+    }
+
+
+}
+
+
+function fillRandomSquare(valueToFill: number) {
+    let emptySquares: number[][] = []
+
+
+    for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 3; col++) {
+            if (grid[row][col] == 0) {
+                emptySquares.push([row, col])
+            }
+        }
+    }
+
+
+    if (emptySquares.length > 0) {
+        let randomIndex = randint(0, emptySquares.length - 1)
+        let pickedSquare = emptySquares[randomIndex]
+
+
+        let targetRow = pickedSquare[0]
+        let targetCol = pickedSquare[1]
+
+
+        grid[targetRow][targetCol] = valueToFill
+        console.log("Filled square at Row: " + targetRow + ", Col: " + targetCol)
+    } else {
+        console.log("The grid is completely full!")
+    }
+
+
+    console.log("--- CURRENT BOARD ---")
+    for (let row = 0; row < 3; row++) {
+        let val0 = grid[row][0]
+        let val1 = grid[row][1]
+        let val2 = grid[row][2]
+        console.log(" " + val0 + " | " + val1 + " | " + val2)
+        if (row < 2) {
+            console.log("-----------")
+        }
+    }
+    console.log("---------------------")
+}
+
+
+//Event Handlers
+
+
+controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
+    if (betweenRounds == false) {
+        giveTheNumber()
+        timeStampPlayer = control.millis()
+        clankerTime()
+
+
+        betweenRounds = true
+    } else {
+        secondTimeStampPlayer = control.millis()
+        playerAnswerTime = secondTimeStampPlayer - timeStampPlayer
+        console.log("Player Response Time: " + playerAnswerTime + "ms")
+        fillRandomIndex()
+        betweenRounds = false
+    }
+})
+
+
+//Main
+
+
+scene.setBackgroundImage(assets.image`board`)
+
+
+while (!(difficulty == 1 || difficulty == 2 || difficulty == 3)) {
+    difficulty = game.askForNumber("Select a difficulty, using an integer between 1-3, lower is easier", 1)
+}
+
+
