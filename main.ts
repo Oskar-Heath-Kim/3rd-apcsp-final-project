@@ -132,6 +132,42 @@ function fillRandomSquare(valueToFill: number) {
     console.log("---------------------")
 }
 
+function checkGameStatus(): string {
+    const winConditions = [
+        [grid[0][0], grid[0][1], grid[0][2]],
+        [grid[1][0], grid[1][1], grid[1][2]],
+        [grid[2][0], grid[2][1], grid[2][2]],
+        [grid[0][0], grid[1][0], grid[2][0]],
+        [grid[0][1], grid[1][1], grid[2][1]],
+        [grid[0][2], grid[1][2], grid[2][2]],
+        [grid[0][0], grid[1][1], grid[2][2]],
+        [grid[0][2], grid[1][1], grid[2][0]]
+    ];
+    for (let i = 0; i < winConditions.length; i++) {
+        let a = winConditions[i][0];
+        let b = winConditions[i][1];
+        let c = winConditions[i][2];
+
+        if (a == b && b == c && a != 0) {
+            if (a == 1) return "Player 1 Wins!";
+            if (a == 2) return "Robot Wins!";
+        }
+    }
+    let emptyCount = 0;
+    for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+            if (grid[r][c] == 0) {
+                emptyCount++;
+            }
+        }
+    }
+
+    if (emptyCount == 0) {
+        return "Draw!";
+    }
+
+    return "Game Ongoing";
+}
 
 //Event Handlers
 
