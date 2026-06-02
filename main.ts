@@ -82,7 +82,6 @@ function fillRandomIndex() {
 function fillRandomSquare(valueToFill: number) {
     let emptySquares: number[][] = []
 
-
     for (let row = 0; row < 3; row++) {
         for (let col = 0; col < 3; col++) {
             if (grid[row][col] == 0) {
@@ -193,4 +192,6 @@ while (!(difficulty == 1 || difficulty == 2 || difficulty == 3)) {
     difficulty = game.askForNumber("Select a difficulty, using an integer between 1-3, lower is easier", 1)
 }
 
-
+let x = sprites.create(assets.image`X`,SpriteKind.Player) //this is temporary
+x.x = 26
+x.y = 20
