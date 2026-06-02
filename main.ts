@@ -9,7 +9,6 @@ let difficulty = 0
 
 
 let robotTime = 0
-//this is a comment
 
 let param1 = 0
 let param2 = 0
