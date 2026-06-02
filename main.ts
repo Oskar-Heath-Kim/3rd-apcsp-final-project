@@ -101,7 +101,9 @@ function fillRandomSquare(valueToFill: number) {
 
 
         grid[targetRow][targetCol] = valueToFill
+
         console.log("Filled square at Row: " + targetRow + ", Col: " + targetCol)
+        drawGrid()
     } else {
         console.log("The grid is completely full!")
     }
@@ -163,6 +165,35 @@ function checkGameStatus(): string {
     return "Game Ongoing";
 }
 
+function drawGrid() {
+    let oldMarkers = sprites.allOfKind(SpriteKind.Player)
+    for (let marker of oldMarkers) {
+        marker.destroy()
+    }
+    let startX = 26
+    let startY = 20
+    let spacingX = 53 
+    let spacingY = 40
+    for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 3; col++) {
+            let value = grid[row][col]
+
+            if (value != 0) {
+                let mySprite: Sprite = null
+
+                if (value == 1) {
+                    mySprite = sprites.create(assets.image`X`, SpriteKind.Player)
+                } else if (value == 2) {
+                    mySprite = sprites.create(assets.image`O`, SpriteKind.Player)
+                }
+                mySprite.x = startX + (col * spacingX)
+                mySprite.y = startY + (row * spacingY)
+            }
+        }
+    }
+}
+
+
 //Event Handlers
 
 
@@ -191,7 +222,3 @@ scene.setBackgroundImage(assets.image`board`)
 while (!(difficulty == 1 || difficulty == 2 || difficulty == 3)) {
     difficulty = game.askForNumber("Select a difficulty, using an integer between 1-3, lower is easier", 1)
 }
-
-let x = sprites.create(assets.image`X`,SpriteKind.Player) //this is temporary
-x.x = 26
-x.y = 20
