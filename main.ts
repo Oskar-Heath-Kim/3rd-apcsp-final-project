@@ -32,7 +32,7 @@ let betweenRounds = false
 function giveTheNumber() {
     theNumber = randint(1, 60)
     info.setScore(theNumber)
-    game.splash("The number you need to guess is " + theNumber)
+    game.splash("Count to " + theNumber)
     console.log("The number you need to guess is " + theNumber)
 }
 
