@@ -1,25 +1,20 @@
 //Global
 
-
 let theNumber = 0
 let timeStampPlayer = 0
 let secondTimeStampPlayer = 0
 let playerAnswerTime = 0
 let difficulty = 0
 
-
 let robotTime = 0
 
 let param1 = 0
 let param2 = 0
 
-
 let robotCondtional = 0
 let playerCondtional = 0
 
-
 let tieBreaker = 0
-
 
 let grid = [
     [0, 0, 0],
@@ -27,15 +22,12 @@ let grid = [
     [0, 0, 0]
 ]
 
-
 let betweenRounds = false
-
 
 //Constants
 
 
 //Functions
-
 
 function giveTheNumber() {
     theNumber = randint(1, 60)
@@ -43,7 +35,6 @@ function giveTheNumber() {
     game.splash("The number you need to guess is " + theNumber)
     console.log("The number you need to guess is " + theNumber)
 }
-
 
 function clankerTime() {
     if (difficulty == 1) {
@@ -63,7 +54,6 @@ function clankerTime() {
     }
     console.log("This is the robots time: " + robotTime + "ms")
 }
-
 
 function fillRandomIndex() {
     robotCondtional = Math.abs((theNumber * 1000) - robotTime)
@@ -88,7 +78,6 @@ function fillRandomIndex() {
 
 
 }
-
 
 function fillRandomSquare(valueToFill: number) {
     let emptySquares: number[][] = []
@@ -183,8 +172,6 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
         giveTheNumber()
         timeStampPlayer = control.millis()
         clankerTime()
-
-
         betweenRounds = true
     } else {
         secondTimeStampPlayer = control.millis()
