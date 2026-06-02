@@ -130,6 +130,7 @@ function fillRandomSquare(valueToFill: number) {
         }
     }
     console.log("---------------------")
+    console.log(checkGameStatus())
 }
 
 function checkGameStatus(): string {
@@ -149,8 +150,13 @@ function checkGameStatus(): string {
         let c = winConditions[i][2];
 
         if (a == b && b == c && a != 0) {
-            if (a == 1) return "Player 1 Wins!";
-            if (a == 2) return "Robot Wins!";
+            if (a == 1){
+                game.gameOver(true)
+                return "Player 1 Wins!";
+            }
+            if (a == 2){ 
+                game.gameOver(false)
+                return "Robot Wins!"}
         }
     }
     let emptyCount = 0;
