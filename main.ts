@@ -30,7 +30,7 @@ const maxCount = 60
 const difficultyLevelOne = 20000
 const difficultyLevelTwo = 10000
 const difficultyLevelThree = 3000
-const millisecondsToSeconds = 10000
+const millisecondsToSeconds = 1000
 
 const spacingX = 53
 const spacingY = 40
