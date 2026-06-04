@@ -42,7 +42,7 @@ function giveTheNumber() {
     theNumber = randint(1, maxCount)
     info.setScore(theNumber)
     game.splash("Count to " + theNumber)
-    console.log("Count to " + theNumber)
+    //console.log("Count to " + theNumber)
 }
 
 function clankerTime() {
@@ -61,7 +61,7 @@ function clankerTime() {
         param2 = Math.max(0, (theNumber * millisecondsToSeconds) - difficultyLevelThree)
         robotTime = randint(param2, param1)
     }
-    console.log("This is the robots time: " + robotTime + "ms")
+    //console.log("This is the robots time: " + robotTime + "ms")
 }
 
 function fillRandomIndex() {
@@ -111,14 +111,14 @@ function fillRandomSquare(valueToFill: number) {
 
         grid[targetRow][targetCol] = valueToFill
 
-        console.log("Filled square at Row: " + targetRow + ", Col: " + targetCol)
+        //console.log("Filled square at Row: " + targetRow + ", Col: " + targetCol)
         drawGrid()
     } else {
-        console.log("The grid is completely full!")
+        //console.log("The grid is completely full!")
     }
 
 
-    console.log("--- CURRENT BOARD ---")
+   /* console.log("--- CURRENT BOARD ---")
     for (let row = 0; row < 3; row++) {
         let val0 = grid[row][0]
         let val1 = grid[row][1]
@@ -129,7 +129,7 @@ function fillRandomSquare(valueToFill: number) {
         }
     }
     console.log("---------------------")
-    console.log(checkGameStatus())
+    console.log(checkGameStatus())*/
 }
 
 function checkGameStatus(): string {
@@ -213,7 +213,7 @@ controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
     } else {
         secondTimeStampPlayer = control.millis()
         playerAnswerTime = secondTimeStampPlayer - timeStampPlayer
-        console.log("Player Response Time: " + playerAnswerTime + "ms")
+        //console.log("Player Response Time: " + playerAnswerTime + "ms")
         fillRandomIndex()
         betweenRounds = false
     }
