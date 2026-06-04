@@ -117,6 +117,7 @@ function fillRandomSquare(valueToFill: number) {
         //console.log("The grid is completely full!")
     }
 
+    checkGameStatus()
 
    /* console.log("--- CURRENT BOARD ---")
     for (let row = 0; row < 3; row++) {
@@ -132,7 +133,7 @@ function fillRandomSquare(valueToFill: number) {
     console.log(checkGameStatus())*/
 }
 
-function checkGameStatus(): string {
+function checkGameStatus(){
     const winConditions = [
         [grid[0][0], grid[0][1], grid[0][2]],
         [grid[1][0], grid[1][1], grid[1][2]],
@@ -151,11 +152,10 @@ function checkGameStatus(): string {
         if (a == b && b == c && a != 0) {
             if (a == 1){
                 game.gameOver(true)
-                return "Player 1 Wins!";
             }
             if (a == 2){ 
                 game.gameOver(false)
-                return "Robot Wins!"}
+            }
         }
     }
     let emptyCount = 0;
@@ -168,10 +168,8 @@ function checkGameStatus(): string {
     }
 
     if (emptyCount == 0) {
-        return "Draw!";
+        game.gameOver(true) //tie
     }
-
-    return "Game Ongoing";
 }
 
 function drawGrid() {
