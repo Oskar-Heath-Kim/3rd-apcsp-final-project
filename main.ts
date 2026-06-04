@@ -30,6 +30,7 @@ const maxCount = 60
 const difficultyLevelOne = 20000
 const difficultyLevelTwo = 10000
 const difficultyLevelThree = 3000
+const millisecondsToSeconds = 10000
 
 
 //Functions
@@ -38,31 +39,31 @@ function giveTheNumber() {
     theNumber = randint(1, maxCount)
     info.setScore(theNumber)
     game.splash("Count to " + theNumber)
-    console.log("The number you need to guess is " + theNumber)
+    console.log("Count to " + theNumber)
 }
 
 function clankerTime() {
     if (difficulty == 1) {
-        param1 = (theNumber * 1000) + difficultyLevelOne
-        param2 = Math.max(0, (theNumber * 1000) - difficultyLevelOne)
+        param1 = (theNumber * millisecondsToSeconds) + difficultyLevelOne
+        param2 = Math.max(0, (theNumber * millisecondsToSeconds) - difficultyLevelOne)
         robotTime = randint(param2, param1)
     }
     else if (difficulty == 2) {
-        param1 = (theNumber * 1000) + difficultyLevelTwo
-        param2 = Math.max(0, (theNumber * 1000) - difficultyLevelTwo)
+        param1 = (theNumber * millisecondsToSeconds) + difficultyLevelTwo
+        param2 = Math.max(0, (theNumber * millisecondsToSeconds) - difficultyLevelTwo)
         robotTime = randint(param2, param1)
     }
     else {
-        param1 = (theNumber * 1000) + difficultyLevelThree
-        param2 = Math.max(0, (theNumber * 1000) - difficultyLevelThree)
+        param1 = (theNumber * millisecondsToSeconds) + difficultyLevelThree
+        param2 = Math.max(0, (theNumber * millisecondsToSeconds) - difficultyLevelThree)
         robotTime = randint(param2, param1)
     }
     console.log("This is the robots time: " + robotTime + "ms")
 }
 
 function fillRandomIndex() {
-    robotCondtional = Math.abs((theNumber * 1000) - robotTime)
-    playerCondtional = Math.abs((theNumber * 1000) - playerAnswerTime)
+    robotCondtional = Math.abs((theNumber * millisecondsToSeconds) - robotTime)
+    playerCondtional = Math.abs((theNumber * millisecondsToSeconds) - playerAnswerTime)
 
 
     if (robotCondtional > playerCondtional) { //Human won
