@@ -32,6 +32,9 @@ const difficultyLevelTwo = 10000
 const difficultyLevelThree = 3000
 const millisecondsToSeconds = 10000
 
+const spacingX = 53
+const spacingY = 40
+
 
 //Functions
 
@@ -178,8 +181,6 @@ function drawGrid() {
     }
     let startX = 26
     let startY = 20
-    let spacingX = 53 
-    let spacingY = 40
     for (let row = 0; row < 3; row++) {
         for (let col = 0; col < 3; col++) {
             let value = grid[row][col]
