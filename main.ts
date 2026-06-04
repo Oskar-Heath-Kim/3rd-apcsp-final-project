@@ -26,11 +26,16 @@ let betweenRounds = false
 
 //Constants
 
+const maxCount = 60
+const difficultyLevelOne = 20000
+const difficultyLevelTwo = 10000
+const difficultyLevelThree = 3000
+
 
 //Functions
 
 function giveTheNumber() {
-    theNumber = randint(1, 60)
+    theNumber = randint(1, maxCount)
     info.setScore(theNumber)
     game.splash("Count to " + theNumber)
     console.log("The number you need to guess is " + theNumber)
@@ -38,18 +43,18 @@ function giveTheNumber() {
 
 function clankerTime() {
     if (difficulty == 1) {
-        param1 = (theNumber * 1000) + 10000 //Within 10 seconds
-        param2 = Math.max(0, (theNumber * 1000) - 10000)
+        param1 = (theNumber * 1000) + difficultyLevelOne
+        param2 = Math.max(0, (theNumber * 1000) - difficultyLevelOne)
         robotTime = randint(param2, param1)
     }
     else if (difficulty == 2) {
-        param1 = (theNumber * 1000) + 5000 //Within 5 seconds
-        param2 = Math.max(0, (theNumber * 1000) - 5000)
+        param1 = (theNumber * 1000) + difficultyLevelTwo
+        param2 = Math.max(0, (theNumber * 1000) - difficultyLevelTwo)
         robotTime = randint(param2, param1)
     }
     else {
-        param1 = (theNumber * 1000) + 3000 //Within 3 seconds
-        param2 = Math.max(0, (theNumber * 1000) - 3000)
+        param1 = (theNumber * 1000) + difficultyLevelThree
+        param2 = Math.max(0, (theNumber * 1000) - difficultyLevelThree)
         robotTime = randint(param2, param1)
     }
     console.log("This is the robots time: " + robotTime + "ms")
